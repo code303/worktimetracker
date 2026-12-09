@@ -189,7 +189,7 @@ _Stand: 09.12.2026 · Status: Entwurf zur Abnahme_
 - **Ablauf:**
   1. Sobald eine Verbindung besteht, überträgt die App lokale Änderungen an das Backend.
   2. Änderungen aus dem Web-Interface werden in die App geladen.
-  3. Bei Konflikten (gleicher Eintrag auf beiden Seiten geändert) greift eine Konfliktregel. _(zu klären)_
+  3. Bei Konflikten (gleicher Eintrag auf beiden Seiten geändert) gilt „Last Write Wins“: Die zuletzt gespeicherte Änderung (`updated_at`) gewinnt, Löschungen werden mitsynchronisiert (siehe ADR-0007).
 - **Priorität:** Muss
 
 ### F. Zugang und Sicherheit

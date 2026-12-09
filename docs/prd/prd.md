@@ -2,7 +2,7 @@
 
 _Version 1.0 · Stand: 09.12.2026 · Owner: Toni · Status: Entwurf zur Abnahme_
 
-Verwandte Dokumente: [use-cases.md](use-cases.md) (UC-01 bis UC-19, Details zu Abläufen) · [umsetzungsplan.md](umsetzungsplan.md) (Architektur, Phasen, Prompts für Claude Code)
+Verwandte Dokumente: [use-cases.md](../use-cases.md) (UC-01 bis UC-19, Details zu Abläufen) · [umsetzungsplan.md](../plans/umsetzungsplan.md) (Architektur, Phasen, Prompts für Claude Code)
 
 ---
 
@@ -111,7 +111,7 @@ Priorität: **M** = Muss (Version 1.0), **K** = Kann (spätere Version)
 - **Gemeinsames Paket `shared`:** Schemas, Rechenlogik, Feiertage, CSV-Format
 - **Infrastruktur:** Raspberry Pi 5, Docker, vorhandener Reverse Proxy mit TLS, DuckDNS
 
-Details: [umsetzungsplan.md](umsetzungsplan.md), Abschnitt 2.
+Details: [umsetzungsplan.md](../plans/umsetzungsplan.md), Abschnitt 2.
 
 ## 9. Releases
 
@@ -146,4 +146,4 @@ Details: [umsetzungsplan.md](umsetzungsplan.md), Abschnitt 2.
 
 ## 13. Offene Punkte
 
-Keine. Änderungen an Anforderungen werden in [use-cases.md](use-cases.md) und diesem PRD nachgezogen.
+Keine. Änderungen an Anforderungen werden in [use-cases.md](../use-cases.md) und diesem PRD nachgezogen.

@@ -1,7 +1,7 @@
 # WorkTimeTracker – Umsetzungsplan mit Claude Code
 
 _Stand: 09.12.2026 · Status: abgestimmt_
-_Grundlage: [use-cases.md](use-cases.md) (UC-01 bis UC-19)_
+_Grundlage: [use-cases.md](../use-cases.md) (UC-01 bis UC-19)_
 
 ## 1. Leitentscheidungen
 
@@ -20,7 +20,11 @@ _Grundlage: [use-cases.md](use-cases.md) (UC-01 bis UC-19)_
 ```
 worktimetracker/
 ├── CLAUDE.md                 Regeln und Kontext für Claude Code
-├── docs/use-cases.md         Anforderungen (dieses Projekt)
+├── docs/
+│   ├── prd/prd.md            Produktanforderungen (PRD)
+│   ├── use-cases.md          Use Cases UC-01 bis UC-19
+│   ├── plans/umsetzungsplan.md  Architektur und Phasen (dieses Dokument)
+│   └── adr/                  Architekturentscheidungen (ADRs)
 ├── packages/
 │   └── shared/               Gemeinsamer Kern, ohne Abhängigkeit zu UI oder DB
 │       ├── schemas           zod-Schemas: Eintrag, Abwesenheit, Einstellungen, API-Typen
@@ -72,19 +76,19 @@ Beim Start eines Eintrags plant die App lokale Benachrichtigungen (nach 10 h und
 Jede Phase ist ein eigener Branch und Pull Request. Am Anfang jeder Phase Claude Code im Plan-Modus starten (Shift+Tab), den Plan prüfen, dann umsetzen lassen.
 
 ### Phase 0 – Repository und Grundlagen
-- GitHub-Repo anlegen, lokal klonen, `docs/prd.md`, `docs/use-cases.md`, die ADRs als `docs/adr/` und diesen Plan als `docs/plan.md` ablegen.
+- GitHub-Repo anlegen, lokal klonen, `docs/prd/prd.md`, `docs/use-cases.md`, die ADRs als `docs/adr/` und diesen Plan als `docs/plans/umsetzungsplan.md` ablegen.
 - `CLAUDE.md` anlegen (siehe Abschnitt 4).
-- **Prompt:** „Lies docs/prd.md, docs/use-cases.md und docs/plan.md. Richte das pnpm-Monorepo mit packages/shared, apps/backend, apps/web und apps/android ein, mit TypeScript strict, ESLint, Prettier, Vitest und einer GitHub-Actions-CI für Lint, Typecheck und Tests. Noch keine Fachlogik.“
+- **Prompt:** „Lies docs/prd/prd.md, docs/use-cases.md und docs/plans/umsetzungsplan.md. Richte das pnpm-Monorepo mit packages/shared, apps/backend, apps/web und apps/android ein, mit TypeScript strict, ESLint, Prettier, Vitest und einer GitHub-Actions-CI für Lint, Typecheck und Tests. Noch keine Fachlogik.“
 - **Fertig, wenn:** `pnpm lint && pnpm typecheck && pnpm test` grün, CI läuft.
 
 ### Phase 1 – Fachlogik in `shared`
 - zod-Schemas, Berechnung Ist/Soll/Saldo, Feiertage Sachsen (inkl. Buß- und Bettag, Reformationstag, 24./31.12. als halbe Tage), CSV-Erzeugung.
-- **Prompt:** „Implementiere in packages/shared die Fachlogik laut docs/plan.md Abschnitt 2 mit vollständigen Unit-Tests: Feiertage Sachsen 2025–2030 gegen eine feste Liste prüfen, Wochen mit Feiertag, halbe Tage, Pausen, Einträge über Mitternacht, CSV-Format mit Semikolon und Dauer ‚7,5‘.“
+- **Prompt:** „Implementiere in packages/shared die Fachlogik laut docs/plans/umsetzungsplan.md Abschnitt 2 mit vollständigen Unit-Tests: Feiertage Sachsen 2025–2030 gegen eine feste Liste prüfen, Wochen mit Feiertag, halbe Tage, Pausen, Einträge über Mitternacht, CSV-Format mit Semikolon und Dauer ‚7,5‘.“
 - **Fertig, wenn:** Testabdeckung der Rechenlogik nahe 100 %.
 
 ### Phase 2 – Backend
 - Drizzle-Schema und Migrationen, Login, CRUD für Einträge, Abwesenheiten, Einstellungen, `/api/sync`, `/api/report`, `/api/export.csv?from=&to=`.
-- **Prompt:** „Baue apps/backend laut docs/plan.md: Fastify, Drizzle mit better-sqlite3, Passwort-Login mit Rate Limit, REST-API für UC-01 bis UC-14 und den Sync-Endpunkt. Validierung mit den zod-Schemas aus shared. Integrationstests mit einer In-Memory-Datenbank.“
+- **Prompt:** „Baue apps/backend laut docs/plans/umsetzungsplan.md: Fastify, Drizzle mit better-sqlite3, Passwort-Login mit Rate Limit, REST-API für UC-01 bis UC-14 und den Sync-Endpunkt. Validierung mit den zod-Schemas aus shared. Integrationstests mit einer In-Memory-Datenbank.“
 - **Fertig, wenn:** Alle Endpunkte getestet, CSV öffnet korrekt in Excel.
 
 ### Phase 3 – Web-Frontend
@@ -94,7 +98,7 @@ Jede Phase ist ein eigener Branch und Pull Request. Am Anfang jeder Phase Claude
 
 ### Phase 4 – Android-App
 - Expo-Projekt, lokale DB, Tagesansicht als Startbildschirm mit großem Start/Stopp und Titel-Vorschlägen, Sync, Erinnerung, Export (Datei vom Backend laden und teilen).
-- **Prompt:** „Baue apps/android mit Expo laut docs/plan.md. Offline-first mit expo-sqlite, Sync gegen /api/sync, lokale Erinnerungen für UC-19. Die Live-Erfassung muss mit höchstens zwei Taps möglich sein.“
+- **Prompt:** „Baue apps/android mit Expo laut docs/plans/umsetzungsplan.md. Offline-first mit expo-sqlite, Sync gegen /api/sync, lokale Erinnerungen für UC-19. Die Live-Erfassung muss mit höchstens zwei Taps möglich sein.“
 - APK lokal bauen: `npx expo prebuild --platform android`, dann `./gradlew assembleRelease` im Ordner `android/` (Android Studio bzw. Android SDK und JDK nötig). Eigenen Signaturschlüssel (Keystore) einmalig erzeugen und sicher aufbewahren, sonst lassen sich Updates nicht über die alte App installieren.
 - APK per USB (`adb install`) oder Dateiübertragung aufs Handy laden.
 - **Fertig, wenn:** Offline erfassen, wieder online gehen, Daten erscheinen im Web.
@@ -111,7 +115,7 @@ Jede Phase ist ein eigener Branch und Pull Request. Am Anfang jeder Phase Claude
 
 ## 4. Inhalt der `CLAUDE.md`
 
-- Projektzweck in zwei Sätzen, Verweis auf `docs/prd.md`, `docs/use-cases.md` und `docs/plan.md`.
+- Projektzweck in zwei Sätzen, Verweis auf `docs/prd/prd.md`, `docs/use-cases.md` und `docs/plans/umsetzungsplan.md`.
 - Vor Architekturänderungen `docs/adr/` lesen; neue Grundsatzentscheidungen als neues ADR im selben PR.
 - Befehle: `pnpm install`, `pnpm dev`, `pnpm test`, `pnpm lint`, `pnpm typecheck`.
 - Regeln: Fachlogik nur in `packages/shared`; jede Rechenregel mit Test; Zeiten in UTC speichern, in Europe/Berlin rechnen; keine neuen Abhängigkeiten ohne Begründung im PR; UI-Texte auf Deutsch, Code und Kommentare auf Englisch.
