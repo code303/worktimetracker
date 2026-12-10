@@ -1,6 +1,6 @@
 # ADR-0012: Zeitzone, Kalender- und Feiertagsregeln zentral in `shared`
 
-- **Status:** Akzeptiert
+- **Status:** Ersetzt durch [ADR-0016](0016-zeit-soll-und-zeitkonto-regeln.md)
 - **Datum:** 09.12.2026
 - **Entscheider:** Toni
 

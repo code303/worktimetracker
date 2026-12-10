@@ -1,6 +1,6 @@
 # WorkTimeTracker – Umsetzungsplan mit Claude Code
 
-_Stand: 09.12.2026 · Status: abgestimmt_
+_Stand: 10.12.2026 · Status: abgestimmt_
 _Grundlage: [use-cases.md](../use-cases.md) (UC-01 bis UC-19)_
 
 ## 1. Leitentscheidungen
@@ -47,10 +47,11 @@ worktimetracker/
 |---|---|
 | `entries` | `id` (UUID, vom Client erzeugt), `start`, `end` (null = läuft), `category` (organisation, arbeit, meeting, pause), `title`, `jira_id`, `updated_at`, `deleted_at` |
 | `absences` | `id`, `date`, `type` (urlaub, krank), `half_day`, `updated_at`, `deleted_at` |
-| `settings` | `weekly_target_hours` (40), `balance_correction_hours`, `reminder_after_hours` (10), `reminder_at_time` (19:00), `updated_at` |
+| `target_hours` | `id`, `valid_from` (Datum), `weekly_target_hours` (40), `updated_at`, `deleted_at`; Soll-Historie, es gilt der jüngste Eintrag mit `valid_from` ≤ Tag |
+| `settings` | `balance_start_date`, `balance_start_minutes` (Startsaldo), `reminder_after_hours` (10), `reminder_at_time` (19:00), `updated_at` |
 | `users` / `sessions` | ein Benutzer, Passwort-Hash (scrypt), Sitzungstokens; später Passkeys |
 
-Zeiten werden als UTC gespeichert und in Europe/Berlin angezeigt und berechnet. Ein Eintrag über Mitternacht zählt zum Starttag.
+Zeiten werden minutengenau als UTC gespeichert und in Europe/Berlin angezeigt und berechnet. Ein Eintrag über Mitternacht zählt zum Starttag. `jira_id` ist optional. Einträge überlappen sich nie (ADR-0015); Backend und App prüfen das beim Speichern. Rechenregeln für Soll und Gutschriften: ADR-0016.
 
 ### Synchronisation (UC-15, UC-16)
 
@@ -58,11 +59,13 @@ Zeiten werden als UTC gespeichert und in Europe/Berlin angezeigt und berechnet. 
 - Jede Änderung bekommt `updated_at`; Löschen setzt `deleted_at` (Soft Delete), damit Löschungen synchronisiert werden.
 - `POST /api/sync` mit `{ since, changes[] }`: Server übernimmt Änderungen, gibt alle Änderungen seit `since` zurück.
 - Konfliktregel: die zuletzt gespeicherte Änderung (`updated_at`) gewinnt.
+- Danach löst der Server Überlappungen auf (ADR-0015): Ein zweiter laufender Eintrag beendet den früher gestarteten; überlappende Einträge werden gekürzt, umschließende geteilt. Die Antwort enthält die betroffenen Einträge, damit die App einen Hinweis zeigt.
+- Abmelden in der App synchronisiert vorher; schlägt das fehl, warnt die App vor dem Verlust lokaler Änderungen.
 - Das Web-Frontend arbeitet online direkt gegen die REST-API.
 
 ### Erinnerung „Du hast vergessen zu stoppen“ (UC-19)
 
-Beim Start eines Eintrags plant die App lokale Benachrichtigungen (nach 10 h und um 19:00 Uhr), beim Stopp werden sie gelöscht. Es braucht keinen Push-Server, und es funktioniert offline.
+Beim Start eines Eintrags plant die App lokale Benachrichtigungen (nach 10 h und um 19:00 Uhr), beim Stopp werden sie gelöscht. Aktionen: „Jetzt stoppen“ und „Endzeit wählen“ (Vorschlag = Zeitpunkt der Erinnerung). Es braucht keinen Push-Server, und es funktioniert offline.
 
 ### Anmeldung (UC-17, UC-18)
 
@@ -83,7 +86,7 @@ Jede Phase ist ein eigener Branch und Pull Request. Am Anfang jeder Phase Claude
 
 ### Phase 1 – Fachlogik in `shared`
 - zod-Schemas, Berechnung Ist/Soll/Saldo, Feiertage Sachsen (inkl. Buß- und Bettag, Reformationstag, 24./31.12. als halbe Tage), CSV-Erzeugung.
-- **Prompt:** „Implementiere in packages/shared die Fachlogik laut docs/plans/umsetzungsplan.md Abschnitt 2 mit vollständigen Unit-Tests: Feiertage Sachsen 2025–2030 gegen eine feste Liste prüfen, Wochen mit Feiertag, halbe Tage, Pausen, Einträge über Mitternacht, CSV-Format mit Semikolon und Dauer ‚7,5‘.“
+- **Prompt:** „Implementiere in packages/shared die Fachlogik laut docs/plans/umsetzungsplan.md Abschnitt 2 mit vollständigen Unit-Tests: Feiertage Sachsen 2025–2030 gegen eine feste Liste prüfen, Wochen mit Feiertag, halbe Tage, Soll-Wechsel mit gültig ab, Tagessoll bei Teilzeit, Arbeit am Wochenende, Zeitkonto ab Startdatum, Überlappungsprüfung, Kürzen und Teilen beim Sync, Einträge über Mitternacht, CSV-Format mit Semikolon, Jira-ID-Spalte und Dauer ‚7,50‘.“
 - **Fertig, wenn:** Testabdeckung der Rechenlogik nahe 100 %.
 
 ### Phase 2 – Backend
