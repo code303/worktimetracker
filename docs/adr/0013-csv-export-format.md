@@ -1,6 +1,6 @@
 # ADR-0013: CSV-Export im Backend mit Excel-kompatiblem Format
 
-- **Status:** Akzeptiert
+- **Status:** Ersetzt durch [ADR-0017](0017-csv-export-format-mit-jira-spalte.md)
 - **Datum:** 09.12.2026
 - **Entscheider:** Toni
 
