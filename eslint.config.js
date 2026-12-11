@@ -28,5 +28,10 @@ export default tseslint.config(
     files: ['apps/web/**/*.{ts,tsx}', 'apps/android/**/*.{ts,tsx}'],
     extends: [reactHooks.configs.flat.recommended],
   },
+  {
+    // Fakes in tests are async to match the real API without awaiting anything.
+    files: ['**/*.test.{ts,tsx}', '**/test/**/*.{ts,tsx}'],
+    rules: { '@typescript-eslint/require-await': 'off' },
+  },
   prettier,
 );

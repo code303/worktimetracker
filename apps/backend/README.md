@@ -34,6 +34,7 @@ Alle Routen unter `/api`, JSON in camelCase. Fehler: `{ "error": { "code": "…"
 | `POST /api/auth/login` `{ username, password, client: 'web' \| 'app' }` | Web: Cookie `wtt_session`; App: `token` im Body, danach `Authorization: Bearer …` | 17 |
 | `POST /api/auth/logout`, `GET /api/auth/me` | Abmelden, angemeldeter Benutzer | 17 |
 | `GET /api/entries?from&to` | Einträge nach Starttag (Berlin) | 11 |
+| `GET /api/entries/running` | Laufender Eintrag oder `null`, auch wenn er an einem früheren Tag begann | 02, 11 |
 | `GET /api/entries/recent?category=` | 5 zuletzt benutzte Titel/Jira-IDs | 01, 11 |
 | `POST /api/entries/start` `{ category, title, jiraId }` | Live starten; ein laufender Eintrag endet nahtlos | 01 |
 | `POST /api/entries/stop` | Laufenden Eintrag beenden | 02 |

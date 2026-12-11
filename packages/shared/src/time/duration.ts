@@ -23,3 +23,16 @@ export function formatDecimalHours(minutes: number): string {
   const abs = Math.abs(hundredths);
   return `${sign}${Math.floor(abs / 100)},${String(abs % 100).padStart(2, '0')}`;
 }
+
+const HM = /^([+-]?)(\d{1,4})(?::([0-5]\d))?$/;
+
+/**
+ * Parses an h:mm input into minutes: "7:30" → 450, "-0:45" → -45, "8" → 480.
+ * Accepts the typographic minus sign; returns null for anything else.
+ */
+export function parseHm(input: string): number | null {
+  const match = HM.exec(input.trim().replace('\u2212', '-'));
+  if (!match) return null;
+  const minutes = Number(match[2]) * 60 + Number(match[3] ?? 0);
+  return match[1] === '-' ? -minutes : minutes;
+}
