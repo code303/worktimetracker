@@ -1,12 +1,28 @@
 import { buildApp } from './app';
+import { scheduleBackups } from './backup';
+import { loadConfig } from './config';
+import { openDatabase } from './db/client';
 
-const port = Number(process.env.PORT ?? 3000);
-const host = process.env.HOST ?? '127.0.0.1';
+const config = loadConfig();
+const db = openDatabase(config.databasePath);
+const app = await buildApp({
+  db,
+  cookieSecure: config.cookieSecure,
+  trustProxy: config.trustProxy,
+});
 
-const app = buildApp();
+if (config.backupDir) {
+  const stop = scheduleBackups(db.$client, config.backupDir, () => new Date(), {
+    info: (msg) => app.log.info(msg),
+    error: (err, msg) => app.log.error(err, msg),
+  });
+  app.addHook('onClose', () => stop());
+} else {
+  app.log.warn('BACKUP_DIR ist nicht gesetzt: keine automatischen Backups');
+}
 
 try {
-  await app.listen({ port, host });
+  await app.listen({ port: config.port, host: config.host });
 } catch (error) {
   app.log.error(error);
   process.exit(1);
