@@ -47,6 +47,9 @@ export function entryRoutes(app: FastifyInstance, ctx: AppContext): void {
     return listEntries(db, from, to);
   });
 
+  // The running entry may have started on an earlier day, so the day list alone is not enough.
+  app.get('/api/entries/running', () => ({ entry: runningEntry(db) ?? null }));
+
   app.get('/api/entries/recent', (request) => {
     const { category } = parse(z.object({ category: categorySchema }), request.query);
     return recentTitles(recentEntries(db, category), category);

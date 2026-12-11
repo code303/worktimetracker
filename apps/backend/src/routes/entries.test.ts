@@ -76,6 +76,16 @@ describe('live start and stop (UC-01, UC-02)', () => {
     expect(response.json()).toMatchObject({ error: { code: 'overlap' } });
   });
 
+  it('reports the running entry, also from an earlier day', async () => {
+    h = await setup();
+    expect((await h.api('GET', '/api/entries/running')).json()).toEqual({ entry: null });
+    await h.api('POST', '/api/entries/start', { category: 'meeting', title: 'Nachtschicht' });
+    h.clock.advance(24 * 60);
+    expect((await h.api('GET', '/api/entries/running')).json()).toMatchObject({
+      entry: { title: 'Nachtschicht', end: null },
+    });
+  });
+
   it('stops the running entry', async () => {
     h = await setup();
     await h.api('POST', '/api/entries/start', { category: 'arbeit' });

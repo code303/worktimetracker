@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { durationMinutes, formatDecimalHours, formatHm } from './duration';
+import { durationMinutes, formatDecimalHours, formatHm, parseHm } from './duration';
 
 describe('durations', () => {
   it('computes minutes between instants', () => {
@@ -22,5 +22,18 @@ describe('durations', () => {
     expect(formatDecimalHours(20)).toBe('0,33');
     expect(formatDecimalHours(40)).toBe('0,67');
     expect(formatDecimalHours(-90)).toBe('-1,50');
+  });
+
+  it('parses h:mm input', () => {
+    expect(parseHm('7:30')).toBe(450);
+    expect(parseHm(' 8 ')).toBe(480);
+    expect(parseHm('-0:45')).toBe(-45);
+    expect(parseHm('\u22121:30')).toBe(-90);
+    expect(parseHm('+38:30')).toBe(2310);
+    expect(parseHm('0:00')).toBe(0);
+    expect(parseHm('7:60')).toBeNull();
+    expect(parseHm('7,5')).toBeNull();
+    expect(parseHm('')).toBeNull();
+    expect(parseHm(formatHm(-125))).toBe(-125);
   });
 });

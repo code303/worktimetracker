@@ -101,7 +101,8 @@ _Umgesetzt mit PR #6 (12.12.2026); Endpunkte, Umgebungsvariablen und Detailregel
 - **Prompt:** „Baue apps/backend laut docs/plans/umsetzungsplan.md: Fastify, Drizzle mit better-sqlite3, Passwort-Login mit Rate Limit, CLI zum Anlegen des Benutzers, REST-API für UC-01 bis UC-14, den Sync-Endpunkt mit server_rev-Cursor (ADR-0018) und das tägliche Backup (ADR-0020). Validierung mit den zod-Schemas aus shared. Integrationstests mit einer In-Memory-Datenbank.“
 - **Fertig, wenn:** Alle Endpunkte getestet, Sync-Tests mit falsch gehender Client-Uhr grün, CSV öffnet korrekt in Excel.
 
-### Phase 3 – Web-Frontend
+### Phase 3 – Web-Frontend ✅
+_Umgesetzt mit PR #7 (12.12.2026); Ansichten und Entwicklung in `apps/web/README.md`._
 - Login, Tagesansicht mit Start/Stopp und zuletzt benutzten Titeln je Kategorie, manuelle Einträge, Urlaub/Krank, Report (Tag/Woche/Monat mit Soll/Ist), Einstellungen, Export.
 - **Prompt:** „Baue apps/web für UC-01 bis UC-14 und UC-17. Schlichtes, responsives Layout. Die Tagesansicht ist die Startseite.“
 - **Fertig, wenn:** Ein kompletter Arbeitstag lässt sich im Browser erfassen und exportieren.
