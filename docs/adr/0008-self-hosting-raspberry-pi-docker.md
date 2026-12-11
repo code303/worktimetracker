@@ -3,6 +3,7 @@
 - **Status:** Akzeptiert
 - **Datum:** 09.12.2026
 - **Entscheider:** Toni
+- **Ergänzt durch:** [ADR-0020](0020-betrieb-build-backup-benutzer.md) (Image-Build, Backup, Benutzer anlegen)
 
 ## Kontext
 
