@@ -95,7 +95,8 @@ _Umgesetzt mit PR #5 (11.12.2026); Detailentscheidungen in ADR-0021._
 - **Prompt:** „Implementiere in packages/shared die Fachlogik laut docs/plans/umsetzungsplan.md Abschnitt 2 mit vollständigen Unit-Tests: Feiertage Sachsen 2025–2030 gegen eine feste Liste prüfen, Wochen mit Feiertag, halbe Tage, Soll-Wechsel ab Montag, Tagessoll bei Teilzeit, Gutschrift höchstens ein Tagessoll (Urlaub an Feiertag, Wochenende, 24./31.12.), Arbeit am Wochenende, Zeitkonto ab Startdatum bis gestern, Überlappungsprüfung, Kürzen und Teilen beim Sync, Einträge über Mitternacht, CSV-Format mit Semikolon, Jira-ID-Spalte, Zeitstempel ‚09.12.2026 08:00‘ und Dauer ‚7,50‘.“
 - **Fertig, wenn:** Testabdeckung der Rechenlogik nahe 100 %.
 
-### Phase 2 – Backend
+### Phase 2 – Backend ✅
+_Umgesetzt mit PR #6 (12.12.2026); Endpunkte, Umgebungsvariablen und Detailregeln in `apps/backend/README.md`._
 - Drizzle-Schema und Migrationen, Login, CLI-Befehl `create-user`, CRUD für Einträge, Abwesenheiten, Soll-Historie und Einstellungen, `/api/sync` mit Server-Revision, `/api/report`, `/api/export.csv?from=&to=`, tägliches Backup mit `VACUUM INTO`.
 - **Prompt:** „Baue apps/backend laut docs/plans/umsetzungsplan.md: Fastify, Drizzle mit better-sqlite3, Passwort-Login mit Rate Limit, CLI zum Anlegen des Benutzers, REST-API für UC-01 bis UC-14, den Sync-Endpunkt mit server_rev-Cursor (ADR-0018) und das tägliche Backup (ADR-0020). Validierung mit den zod-Schemas aus shared. Integrationstests mit einer In-Memory-Datenbank.“
 - **Fertig, wenn:** Alle Endpunkte getestet, Sync-Tests mit falsch gehender Client-Uhr grün, CSV öffnet korrekt in Excel.

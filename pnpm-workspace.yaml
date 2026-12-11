@@ -6,3 +6,5 @@ packages:
 allowBuilds:
   # Only verifies its platform binary, which pnpm installs as an optional dependency.
   esbuild: false
+  # Native SQLite driver: downloads a prebuilt binary or compiles it (ADR-0006).
+  better-sqlite3: true

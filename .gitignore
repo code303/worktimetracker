@@ -20,3 +20,6 @@ apps/android/android/
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Local SQLite database of the backend (pnpm dev)
+apps/backend/data/
