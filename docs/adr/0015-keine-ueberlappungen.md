@@ -4,6 +4,7 @@
 - **Datum:** 10.12.2026
 - **Entscheider:** Toni
 - **Ergänzt:** ADR-0007
+- **Ergänzt durch:** [ADR-0021](0021-zeitberechnung-und-ueberlappungs-randfaelle.md) (Randfälle der Auflösung, Vorrang beim manuellen Anlegen)
 
 ## Kontext
 
