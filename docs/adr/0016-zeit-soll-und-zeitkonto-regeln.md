@@ -4,6 +4,7 @@
 - **Datum:** 10.12.2026
 - **Entscheider:** Toni
 - **Ersetzt:** ADR-0012
+- **Ergänzt durch:** [ADR-0019](0019-soll-ab-montag-gutschrift-deckel-zeitkonto-bis-gestern.md) (Soll ab Montag, Deckel für Gutschriften, Zeitkonto bis gestern)
 
 ## Kontext
 

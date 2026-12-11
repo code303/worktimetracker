@@ -3,7 +3,7 @@
 - **Status:** Akzeptiert
 - **Datum:** 09.12.2026
 - **Entscheider:** Toni
-- **Ergänzt durch:** [ADR-0015](0015-keine-ueberlappungen.md) (Auflösung von Überlappungen beim Sync)
+- **Ergänzt durch:** [ADR-0015](0015-keine-ueberlappungen.md) (Auflösung von Überlappungen beim Sync), [ADR-0018](0018-sync-cursor-und-ausloeser.md) (Sync-Cursor, Umfang und Auslöser)
 
 ## Kontext
 

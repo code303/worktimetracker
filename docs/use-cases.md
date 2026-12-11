@@ -1,6 +1,6 @@
 # WorkTimeTracker – Use Cases
 
-_Stand: 10.12.2026 · Status: Entwurf zur Abnahme_
+_Stand: 11.12.2026 · Status: Entwurf zur Abnahme_
 
 ## Ausgangsanforderungen
 
@@ -23,13 +23,14 @@ _Stand: 10.12.2026 · Status: Entwurf zur Abnahme_
 - **Pause:** Wird wie eine Aufgabe erfasst, zählt aber **nicht** zur Arbeitszeit. Eine nachgetragene Pause innerhalb eines Arbeitseintrags teilt diesen in zwei Einträge.
 - **Arbeitszeit (Ist):** Summe aller Einträge der Kategorien Organisation, Arbeit und Meeting.
 - **Jira-Ticket-ID:** Kennung wie `PROJ-123`, reiner Text ohne Jira-Anbindung, in einem eigenen Feld. Bei Einträgen der Kategorie Arbeit empfohlen, aber kein Pflichtfeld; der Titel soll möglichst die Jira-ID enthalten.
-- **Soll-Arbeitszeit:** 40 Stunden pro Woche, in den Einstellungen änderbar. Eine Änderung gilt ab einem gewählten Datum; frühere Wochen behalten ihr damaliges Soll.
+- **Soll-Arbeitszeit:** 40 Stunden pro Woche, in den Einstellungen änderbar. Eine Änderung gilt ab einem gewählten Montag; frühere Wochen behalten ihr damaliges Soll.
 - **Tagessoll:** Wochen-Soll / 5 für jeden Arbeitstag Mo–Fr (bei 40 h: 8 h). Samstag und Sonntag haben ein Soll von 0.
 - **Abwesenheitstag:** Ein Tag, der als Urlaub oder Krank markiert ist. Ganzer Tag zählt das Tagessoll, halber Tag die Hälfte als Ist-Arbeitszeit (bei 40 h: 8 h bzw. 4 h).
 - **Heiligabend (24.12.) und Silvester (31.12.):** Gelten als halbe Tage; das halbe Tagessoll (bei 40 h: 4 h) wird automatisch angerechnet, die andere Hälfte kann gearbeitet oder als halber Urlaubstag markiert werden.
 - **Feiertag:** Gesetzliche Feiertage in Sachsen werden automatisch berücksichtigt. Fällt einer auf einen Arbeitstag, wird das Tagessoll als Ist gutgeschrieben; das Soll bleibt unverändert.
+- **Deckel für Gutschriften:** Feiertags- und Abwesenheitsgutschrift eines Tages ergeben zusammen höchstens das Tagessoll. Urlaub oder Krankheit an einem Wochenende oder ganzen Feiertag hat keine Wirkung.
 - **Zusätzliche Arbeit:** Arbeitszeit an Feiertagen, Abwesenheitstagen oder am Wochenende zählt zusätzlich zur Gutschrift und erzeugt Plusstunden.
-- **Zeitkonto:** Kumulierter Saldo aus Ist minus Soll ab einem Startdatum. In den Einstellungen werden Startdatum und Startsaldo (Übertrag) festgelegt; vor dem Startdatum wird nichts gerechnet.
+- **Zeitkonto:** Kumulierter Saldo aus Ist minus Soll ab einem Startdatum. In den Einstellungen werden Startdatum und Startsaldo (Übertrag) festgelegt; vor dem Startdatum wird nichts gerechnet. Das Zeitkonto rechnet bis einschließlich gestern; der laufende Tag wird getrennt angezeigt.
 - **Genauigkeit:** Alle Summen werden in Minuten gerechnet und als h:mm angezeigt; im CSV stehen Dezimalstunden mit 2 Nachkommastellen.
 
 ## Akteure
@@ -107,7 +108,8 @@ _Stand: 10.12.2026 · Status: Entwurf zur Abnahme_
   1. Nutzer wählt einen Tag (oder Zeitraum) und markiert ihn als „Urlaub“ oder „Krank“, wahlweise als ganzen oder halben Tag.
   2. Ein ganzer Tag zählt mit dem Tagessoll, ein halber mit der Hälfte als Ist-Arbeitszeit.
   3. Bei einem Zeitraum werden Wochenenden und Feiertage nicht markiert. Am 24.12. und 31.12. wird ein halber Abwesenheitstag eingetragen, sodass der Tag zusammen mit der Feiertags-Gutschrift voll ist.
-  4. Die Markierung lässt sich wieder entfernen oder ändern.
+  4. Wird ein einzelner Tag markiert, gilt der Deckel: Gutschriften ergeben zusammen höchstens das Tagessoll (ADR-0019).
+  5. Die Markierung lässt sich wieder entfernen oder ändern.
 - **Priorität:** Muss
 
 #### UC-08 Sächsische Feiertage automatisch berücksichtigen
@@ -125,7 +127,8 @@ _Stand: 10.12.2026 · Status: Entwurf zur Abnahme_
 - **Ablauf:**
   1. Die App summiert die Arbeitszeit (ohne Pausen, inkl. Abwesenheits- und Feiertage).
   2. Sie zeigt Ist, Soll und Differenz für den gewählten Zeitraum.
-  3. Ein kumuliertes Zeitkonto zeigt den Gesamtsaldo ab dem Startdatum, einschließlich Startsaldo.
+  3. Ein kumuliertes Zeitkonto zeigt den Gesamtsaldo ab dem Startdatum bis einschließlich gestern, einschließlich Startsaldo.
+  4. Der heutige Tag wird getrennt mit Ist, Soll und Differenz angezeigt.
 - **Priorität:** Muss
 
 #### UC-10 Einstellungen pflegen (Soll und Zeitkonto)
@@ -133,7 +136,7 @@ _Stand: 10.12.2026 · Status: Entwurf zur Abnahme_
 - **Ziel:** Rahmenwerte an die eigene Situation anpassen.
 - **Ablauf:**
   1. Nutzer öffnet die Einstellungen.
-  2. Nutzer ändert die Soll-Arbeitszeit pro Woche mit einem Datum „gültig ab“ und/oder legt Startdatum und Startsaldo des Zeitkontos fest.
+  2. Nutzer ändert die Soll-Arbeitszeit pro Woche mit einem Datum „gültig ab“ (immer ein Montag) und/oder legt Startdatum und Startsaldo des Zeitkontos fest.
   3. Berechnungen werden mit den neuen Werten aktualisiert; Wochen vor dem „gültig ab“ behalten ihr bisheriges Soll.
 - **Priorität:** Muss
 
@@ -172,11 +175,13 @@ _Stand: 10.12.2026 · Status: Entwurf zur Abnahme_
   1. Nutzer wählt „Export“ und als Zeitraum einen Monat oder einen frei wählbaren Zeitraum (von–bis).
   2. Das Backend erzeugt die CSV-Datei.
   3. Nutzer lädt die Datei herunter (Browser) bzw. speichert/teilt sie (App).
-- **Spalten:** Startzeit, Endzeit, Dauer, Kategorie, Titel, Jira-ID
+- **Spalten:** Startzeit, Endzeit, Dauer, Kategorie, Titel, Jira-ID (leer, wenn nicht gesetzt)
 - **Format:**
   - Trennzeichen Semikolon (Excel-kompatibel)
   - Dauer = Ende minus Beginn in Dezimalstunden mit Komma und 2 Nachkommastellen, z. B. `7,50`
-  - Urlaub, Krank und Feiertage erscheinen als eigene Zeilen (Kategorie „Urlaub“, „Krank“ bzw. „Feiertag“, Dauer = gutgeschriebene Zeit, bei 40 h also 8 bzw. 4)
+  - Zeitstempel in Europe/Berlin im Format `09.12.2026 08:00`
+  - Urlaub, Krank und Feiertage erscheinen als eigene Zeilen (Kategorie „Urlaub“, „Krank“ bzw. „Feiertag“, Dauer = gutgeschriebene Zeit, bei 40 h also 8 bzw. 4); Startzeit enthält nur das Datum, Endzeit bleibt leer
+  - Laufende Einträge werden nicht exportiert; Pausen erscheinen mit Kategorie „Pause“
 - **Priorität:** Muss
 
 ### E. Offline und Synchronisation
@@ -186,15 +191,15 @@ _Stand: 10.12.2026 · Status: Entwurf zur Abnahme_
 - **Ziel:** Zeiten auch ohne Internetverbindung erfassen.
 - **Ablauf:**
   1. Ohne Verbindung werden alle Erfassungs- und Bearbeitungsaktionen lokal gespeichert.
-  2. Die App zeigt an, dass Daten noch nicht synchronisiert sind.
+  2. Die App zeigt an, dass Daten noch nicht synchronisiert sind, und wie viele Änderungen offen sind.
 - **Priorität:** Muss
 
 #### UC-16 Daten mit dem Backend synchronisieren
 - **Akteur:** Android-App, Backend
 - **Ziel:** App und Web-Interface zeigen denselben Datenstand.
 - **Ablauf:**
-  1. Sobald eine Verbindung besteht, überträgt die App lokale Änderungen an das Backend.
-  2. Änderungen aus dem Web-Interface werden in die App geladen.
+  1. Beim Öffnen der App (Start oder Rückkehr in den Vordergrund) und per Sync-Knopf überträgt die App lokale Änderungen an das Backend, sofern eine Verbindung besteht. Einen automatischen Sync nach jeder Änderung oder im Hintergrund gibt es nicht.
+  2. Im selben Abgleich werden Änderungen aus dem Web-Interface in die App geladen, auch Einstellungen, Soll-Historie und Abwesenheiten. Welche Änderungen neu sind, bestimmt eine Revisionsnummer des Servers, nicht die Uhrzeit des Handys (ADR-0018).
   3. Bei Konflikten (gleicher Eintrag auf beiden Seiten geändert) gilt „Last Write Wins“: Die zuletzt gespeicherte Änderung (`updated_at`) gewinnt, Löschungen werden mitsynchronisiert (siehe ADR-0007).
   4. Laufen nach dem Abgleich zwei Einträge gleichzeitig, wird der früher gestartete mit Ende = Start des späteren beendet.
   5. Überlappen sich nach dem Abgleich zwei Einträge, wird der früher begonnene bis zum Start des späteren gekürzt. Liegt ein Eintrag vollständig in einem anderen, wird der äußere geteilt, sodass keine Zeit verloren geht. Bei gleichem Start gilt der zuletzt gespeicherte als der spätere.
@@ -226,15 +231,17 @@ _Stand: 10.12.2026 · Status: Entwurf zur Abnahme_
 - **Ablauf:**
   1. Ein Eintrag läuft länger als eine einstellbare Dauer (Vorschlag: 10 h) oder über eine einstellbare Uhrzeit hinaus (Vorschlag: 19:00 Uhr).
   2. Die App zeigt eine Push-Benachrichtigung: „Du hast vergessen zu stoppen.“
-  3. Die Benachrichtigung bietet zwei Aktionen: „Jetzt stoppen“ (Ende = aktuelle Uhrzeit) und „Endzeit wählen“ (öffnet den Eintrag mit dem Zeitpunkt der Erinnerung als vorgeschlagenem Ende, UC-05).
-- **Regel:** Funktioniert auch offline, da die Prüfung lokal in der App läuft.
+  3. Startet ein Eintrag erst nach der Uhrzeitschwelle, gilt nur die Dauer-Schwelle. Das gilt für alle Kategorien, auch Pausen.
+  4. Die Benachrichtigung bietet zwei Aktionen: „Jetzt stoppen“ (Ende = aktuelle Uhrzeit) und „Endzeit wählen“ (öffnet den Eintrag mit dem Zeitpunkt der Erinnerung als vorgeschlagenem Ende, UC-05).
+- **Regel:** Funktioniert auch offline, da die Prüfung lokal in der App läuft. Ein im Web gestarteter Eintrag wird erst erinnert, nachdem die App ihn beim nächsten Öffnen synchronisiert hat.
 - **Priorität:** Muss
 
 ## Betrieb und Technik
 
 - Backend läuft in einer Docker-Umgebung zu Hause auf einem Raspberry Pi 5.
 - Erreichbar über DuckDNS (dynamisches DNS) mit HTTPS.
-- Daraus folgt: ressourcenschonendes Backend (ARM64-Image), Datensicherung der Datenbank einplanen.
+- Daraus folgt: ressourcenschonendes Backend (ARM64-Image, auf dem Pi gebaut). Datensicherung täglich auf ein zweites Laufwerk, Abholung durch den Windows-PC (ADR-0020).
+- Der einzige Benutzer wird per CLI-Befehl im Container angelegt; derselbe Befehl setzt ein vergessenes Passwort neu.
 
 ## Nicht im Umfang
 
