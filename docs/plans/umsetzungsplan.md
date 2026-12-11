@@ -47,11 +47,11 @@ worktimetracker/
 |---|---|
 | `entries` | `id` (UUID, vom Client erzeugt), `start`, `end` (null = läuft), `category` (organisation, arbeit, meeting, pause), `title`, `jira_id`, `updated_at`, `deleted_at`, `server_rev` |
 | `absences` | `id`, `date`, `type` (urlaub, krank), `half_day`, `updated_at`, `deleted_at`, `server_rev` |
-| `target_hours` | `id`, `valid_from` (immer ein Montag), `weekly_target_hours` (40), `updated_at`, `deleted_at`, `server_rev`; Soll-Historie, es gilt der jüngste Eintrag mit `valid_from` ≤ Tag |
+| `target_hours` | `id`, `valid_from` (immer ein Montag), `weekly_target_minutes` (2400 = 40 h, Vielfaches von 10, ADR-0021), `updated_at`, `deleted_at`, `server_rev`; Soll-Historie, es gilt der jüngste Eintrag mit `valid_from` ≤ Tag |
 | `settings` | `balance_start_date`, `balance_start_minutes` (Startsaldo), `reminder_after_hours` (10), `reminder_at_time` (19:00), `updated_at`, `server_rev`; ein Datensatz |
 | `users` / `sessions` | ein Benutzer, Passwort-Hash (scrypt), Sitzungstokens; später Passkeys. Nur im Backend, nicht synchronisiert |
 
-Zeiten werden minutengenau als UTC gespeichert und in Europe/Berlin angezeigt und berechnet. Ein Eintrag über Mitternacht zählt zum Starttag. `jira_id` ist optional. Einträge überlappen sich nie (ADR-0015); Backend und App prüfen das beim Speichern. Rechenregeln für Soll und Gutschriften: ADR-0016 und ADR-0019 (Gutschrift je Tag höchstens ein Tagessoll, Zeitkonto bis gestern, heute getrennt).
+Zeiten werden minutengenau als UTC gespeichert und in Europe/Berlin angezeigt und berechnet. Ein Eintrag über Mitternacht zählt zum Starttag. `jira_id` ist optional. Einträge überlappen sich nie (ADR-0015); Backend und App prüfen das beim Speichern. Rechenregeln für Soll und Gutschriften: ADR-0016, ADR-0019 und ADR-0021 (Gutschrift je Tag höchstens ein Tagessoll, Zeitkonto bis gestern, heute getrennt).
 
 ### Synchronisation (UC-15, UC-16)
 
@@ -89,7 +89,8 @@ _Erledigt mit PR #3 (11.12.2026)._
 - **Prompt:** „Lies docs/prd/prd.md, docs/use-cases.md und docs/plans/umsetzungsplan.md. Richte das pnpm-Monorepo mit packages/shared, apps/backend, apps/web und apps/android ein, mit TypeScript strict, ESLint, Prettier, Vitest und einer GitHub-Actions-CI für Lint, Typecheck und Tests. Noch keine Fachlogik.“
 - **Fertig, wenn:** `pnpm lint && pnpm typecheck && pnpm test` grün, CI läuft.
 
-### Phase 1 – Fachlogik in `shared`
+### Phase 1 – Fachlogik in `shared` ✅
+_Umgesetzt mit PR #5 (11.12.2026); Detailentscheidungen in ADR-0021._
 - zod-Schemas, Berechnung Ist/Soll/Saldo, Feiertage Sachsen (inkl. Buß- und Bettag, Reformationstag, 24./31.12. als halbe Tage), CSV-Erzeugung.
 - **Prompt:** „Implementiere in packages/shared die Fachlogik laut docs/plans/umsetzungsplan.md Abschnitt 2 mit vollständigen Unit-Tests: Feiertage Sachsen 2025–2030 gegen eine feste Liste prüfen, Wochen mit Feiertag, halbe Tage, Soll-Wechsel ab Montag, Tagessoll bei Teilzeit, Gutschrift höchstens ein Tagessoll (Urlaub an Feiertag, Wochenende, 24./31.12.), Arbeit am Wochenende, Zeitkonto ab Startdatum bis gestern, Überlappungsprüfung, Kürzen und Teilen beim Sync, Einträge über Mitternacht, CSV-Format mit Semikolon, Jira-ID-Spalte, Zeitstempel ‚09.12.2026 08:00‘ und Dauer ‚7,50‘.“
 - **Fertig, wenn:** Testabdeckung der Rechenlogik nahe 100 %.

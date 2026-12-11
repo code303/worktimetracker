@@ -16,12 +16,13 @@
 | 0012 | [Zeitzone, Kalender- und Feiertagsregeln zentral in `shared`](0012-zeit-und-kalenderregeln.md) | Ersetzt durch 0016 |
 | 0013 | [CSV-Export im Backend mit Excel-kompatiblem Format](0013-csv-export-format.md) | Ersetzt durch 0017 |
 | 0014 | [Bewusst nicht umgesetzt: Jira-Anbindung, Änderungshistorie, Mehrbenutzer](0014-bewusste-auslassungen.md) | Akzeptiert |
-| 0015 | [Keine überlappenden Einträge, Auflösung beim Sync durch Kürzen und Teilen](0015-keine-ueberlappungen.md) | Akzeptiert |
-| 0016 | [Zeit-, Soll-, Feiertags- und Zeitkontoregeln zentral in `shared`](0016-zeit-soll-und-zeitkonto-regeln.md) | Akzeptiert, ergänzt durch 0019 |
+| 0015 | [Keine überlappenden Einträge, Auflösung beim Sync durch Kürzen und Teilen](0015-keine-ueberlappungen.md) | Akzeptiert, ergänzt durch 0021 |
+| 0016 | [Zeit-, Soll-, Feiertags- und Zeitkontoregeln zentral in `shared`](0016-zeit-soll-und-zeitkonto-regeln.md) | Akzeptiert, ergänzt durch 0019, 0021 |
 | 0017 | [CSV-Export im Backend mit Excel-kompatiblem Format und Jira-Spalte](0017-csv-export-format-mit-jira-spalte.md) | Akzeptiert |
 | 0018 | [Sync-Cursor als Server-Revision, Sync beim Öffnen und per Knopf](0018-sync-cursor-und-ausloeser.md) | Akzeptiert |
 | 0019 | [Soll ab Montag, Gutschriften höchstens ein Tagessoll, Zeitkonto bis gestern](0019-soll-ab-montag-gutschrift-deckel-zeitkonto-bis-gestern.md) | Akzeptiert |
 | 0020 | [Image-Build auf dem Pi, Backup im Backend mit Abholung durch den PC, Benutzer per CLI](0020-betrieb-build-backup-benutzer.md) | Akzeptiert |
+| 0021 | [Zeitberechnung ohne Datumsbibliothek, Soll in Minuten, Randfälle der Überlappungsauflösung](0021-zeitberechnung-und-ueberlappungs-randfaelle.md) | Akzeptiert |
 
 Vorlage für neue ADRs: Status, Datum, Entscheider, Kontext, Entscheidung, Betrachtete Alternativen, Konsequenzen.
 
