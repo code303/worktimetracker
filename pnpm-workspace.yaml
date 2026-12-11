@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Dependency install scripts are blocked by default; decide explicitly per package.
+allowBuilds:
+  # Only verifies its platform binary, which pnpm installs as an optional dependency.
+  esbuild: false

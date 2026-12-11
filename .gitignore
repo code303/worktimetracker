@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+
+# Expo / React Native
+.expo/
+apps/android/android/
+*.keystore
+*.jks
+
+# SQLite databases
+*.db
+*.db-*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

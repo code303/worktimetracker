@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "WorkTimeTracker",
+    "slug": "worktimetracker",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["android"],
+    "android": {
+      "package": "io.github.code303.worktimetracker"
+    }
+  }
+}
