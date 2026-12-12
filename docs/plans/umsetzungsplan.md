@@ -107,7 +107,8 @@ _Umgesetzt mit PR #7 (12.12.2026); Ansichten und Entwicklung in `apps/web/README
 - **Prompt:** „Baue apps/web für UC-01 bis UC-14 und UC-17. Schlichtes, responsives Layout. Die Tagesansicht ist die Startseite.“
 - **Fertig, wenn:** Ein kompletter Arbeitstag lässt sich im Browser erfassen und exportieren.
 
-### Phase 4 – Android-App
+### Phase 4 – Android-App ✅
+_Umgesetzt mit PR #8 (12.12.2026); Entwicklung, Emulator und Release-Build in `apps/android/README.md`._
 - Expo-Projekt, lokale DB, Tagesansicht als Startbildschirm mit großem Start/Stopp und Titel-Vorschlägen, Sync beim Öffnen und per Knopf mit Anzeige offener Änderungen, Erinnerung, Export (Datei vom Backend laden und teilen).
 - **Prompt:** „Baue apps/android mit Expo laut docs/plans/umsetzungsplan.md. Offline-first mit expo-sqlite, Sync gegen /api/sync beim Öffnen und per Knopf (ADR-0018), lokale Erinnerungen für UC-19. Die Live-Erfassung muss mit höchstens zwei Taps möglich sein.“
 - APK lokal bauen: `npx expo prebuild --platform android`, dann `./gradlew assembleRelease` im Ordner `android/` (Android Studio bzw. Android SDK und JDK nötig). Eigenen Signaturschlüssel (Keystore) einmalig erzeugen und sicher aufbewahren, sonst lassen sich Updates nicht über die alte App installieren.

@@ -5,19 +5,28 @@
   "main": "index.ts",
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
+    "android": "expo run:android",
     "typecheck": "tsc",
-    "test": "echo \"Tests for the app follow in phase 4\""
+    "test": "vitest run"
   },
   "dependencies": {
     "@wtt/shared": "workspace:*",
     "expo": "~58.1.2",
+    "expo-crypto": "~58.0.9",
+    "expo-file-system": "~58.0.17",
+    "expo-notifications": "~58.1.11",
+    "expo-secure-store": "~58.0.4",
+    "expo-sharing": "~58.0.24",
+    "expo-sqlite": "~58.0.18",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
     "react-native": "0.88.2"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/react": "~19.3.3",
-    "typescript": "~6.0.3"
+    "better-sqlite3": "^13.2.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }

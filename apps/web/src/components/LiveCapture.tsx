@@ -1,13 +1,12 @@
 // Live start/stop (UC-01, UC-02, UC-06): category, then a recent title — two clicks.
 
 import { useState, type FormEvent } from 'react';
-import { CATEGORIES, CATEGORY_LABELS, type Category, type Entry } from '@wtt/shared';
+import { CATEGORIES, CATEGORY_LABELS, describeEntry, type Category, type Entry } from '@wtt/shared';
 import type { EntryFields } from '../api/api';
 import { useApi } from '../api/context';
 import { useChange, useRecent } from '../api/queries';
 import { formatElapsed } from '../format';
 import { useNow } from '../hooks/useNow';
-import { describeEntry } from './EntryDialog';
 import { ErrorText } from './ui';
 
 function Running({ entry }: { entry: Entry }) {

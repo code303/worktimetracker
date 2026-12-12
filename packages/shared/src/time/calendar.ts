@@ -78,3 +78,8 @@ export function monthRange(date: IsoDate): DateRange {
   const month = d.getUTCMonth() + 1;
   return { from: makeDate(year, month, 1), to: makeDate(year, month + 1, 0) };
 }
+
+/** The month before the one containing the date, as YYYY-MM (default for the export). */
+export function previousMonth(date: IsoDate): string {
+  return monthRange(addDays(monthRange(date).from, -1)).from.slice(0, 7);
+}

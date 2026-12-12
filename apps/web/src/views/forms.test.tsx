@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeApi } from '../test/fakeApi';
 import { renderApp } from '../test/render';
-import { previousMonth } from './Export';
+import { previousMonth } from '@wtt/shared';
 import { parseWeeklyTarget } from './Settings';
 
 beforeEach(() => {
