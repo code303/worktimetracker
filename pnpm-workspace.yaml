@@ -8,3 +8,8 @@ allowBuilds:
   esbuild: false
   # Native SQLite driver: downloads a prebuilt binary or compiles it (ADR-0006).
   better-sqlite3: true
+
+# Flat node_modules like npm: the Android build (CMake/ninja) fails on Windows when a path exceeds
+# 260 characters, which pnpm's nested node_modules/.pnpm/<name>_<hash>/node_modules/ layout reaches
+# for expo-modules-core (ADR-0022).
+nodeLinker: hoisted

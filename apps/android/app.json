@@ -4,10 +4,11 @@
     "slug": "worktimetracker",
     "version": "0.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "platforms": ["android"],
     "android": {
       "package": "io.github.code303.worktimetracker"
-    }
+    },
+    "plugins": ["expo-sqlite", "expo-secure-store", "expo-notifications"]
   }
 }

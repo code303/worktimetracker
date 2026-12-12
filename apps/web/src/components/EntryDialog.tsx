@@ -6,10 +6,10 @@ import {
   CATEGORY_LABELS,
   addDays,
   berlinLocalToUtc,
+  describeAdjustments,
   isTime,
   toBerlinDate,
   toBerlinTime,
-  type Adjustment,
   type Category,
   type Entry,
   type IsoDate,
@@ -19,26 +19,6 @@ import { ApiError } from '../api/client';
 import { useApi } from '../api/context';
 import { useChange } from '../api/queries';
 import { Dialog, ErrorText } from './ui';
-
-const ADJUSTMENT_TEXT: Record<Adjustment['kind'], string> = {
-  stopped: 'wird beendet',
-  trimmed: 'wird gekürzt',
-  split: 'wird geteilt',
-  removed: 'wird gelöscht',
-};
-
-export function describeEntry(e: Pick<Entry, 'category' | 'title' | 'start' | 'end'>): string {
-  const span = `${toBerlinTime(e.start)}–${e.end === null ? 'läuft' : toBerlinTime(e.end)}`;
-  return `${CATEGORY_LABELS[e.category]}${e.title ? ` „${e.title}“` : ''} (${span})`;
-}
-
-/** German sentences for a proposal, e.g. "Arbeit „Doku“ (08:00–16:00) wird geteilt". */
-export function describeProposal(details: OverlapDetails): string[] {
-  return details.proposal.adjustments.map((a) => {
-    const original = details.conflicts.find((c) => c.id === a.id);
-    return `${original ? describeEntry(original) : 'Eintrag'} ${ADJUSTMENT_TEXT[a.kind]}`;
-  });
-}
 
 interface Props {
   date: IsoDate;
@@ -165,7 +145,7 @@ export function EntryDialog({ date, entry, onClose }: Props) {
           <div className="overlap" role="alert">
             <p>Der Eintrag überschneidet sich mit anderen Einträgen. Vorschlag:</p>
             <ul>
-              {describeProposal(overlap).map((text) => (
+              {describeAdjustments(overlap.proposal.adjustments, overlap.conflicts).map((text) => (
                 <li key={text}>{text}</li>
               ))}
             </ul>

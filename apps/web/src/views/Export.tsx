@@ -1,14 +1,9 @@
 // CSV export for a month or a free period (UC-14); the backend builds the file.
 
 import { useState } from 'react';
-import { addDays, isIsoDate, monthRange, type IsoDate } from '@wtt/shared';
+import { isIsoDate, monthRange, previousMonth } from '@wtt/shared';
 import { useApi } from '../api/context';
 import { today } from '../router';
-
-/** The month before the given date as YYYY-MM. */
-export function previousMonth(date: IsoDate): string {
-  return monthRange(addDays(monthRange(date).from, -1)).from.slice(0, 7);
-}
 
 export function Export() {
   const api = useApi();

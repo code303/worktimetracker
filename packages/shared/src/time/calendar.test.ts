@@ -8,6 +8,7 @@ import {
   isWeekend,
   makeDate,
   monthRange,
+  previousMonth,
   weekRange,
   weekday,
 } from './calendar';
@@ -60,5 +61,11 @@ describe('calendar', () => {
     expect(weekRange('2026-12-07')).toEqual({ from: '2026-12-07', to: '2026-12-13' });
     expect(monthRange('2028-02-10')).toEqual({ from: '2028-02-01', to: '2028-02-29' });
     expect(monthRange('2026-12-31')).toEqual({ from: '2026-12-01', to: '2026-12-31' });
+  });
+
+  it('finds the previous month', () => {
+    expect(previousMonth('2026-12-09')).toBe('2026-11');
+    expect(previousMonth('2027-01-31')).toBe('2026-12');
+    expect(previousMonth('2026-03-31')).toBe('2026-02');
   });
 });
