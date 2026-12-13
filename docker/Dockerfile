@@ -8,7 +8,8 @@ ARG PNPM_VERSION=12.29.0
 FROM node:${NODE_VERSION}-bookworm-slim AS base
 ARG PNPM_VERSION
 ENV CI=true
-RUN npm install --global pnpm@${PNPM_VERSION}
+# pnpm sets up its native binary in an install script; allow it explicitly.
+RUN npm install --global --allow-scripts=pnpm pnpm@${PNPM_VERSION}
 # Compilers in case better-sqlite3 has no prebuilt binary for this Node version and platform.
 RUN apt-get update \
   && apt-get install --yes --no-install-recommends python3 make g++ \
