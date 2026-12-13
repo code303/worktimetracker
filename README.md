@@ -10,6 +10,7 @@ Persönliche Arbeitszeiterfassung: Android-App (offline-fähig), Web-Interface u
 | `apps/backend` | Fastify-API |
 | `apps/web` | React-Web-Frontend (Vite) |
 | `apps/android` | Android-App (Expo) |
+| `docker/`, `compose.yaml` | Betrieb auf dem Raspberry Pi, Backups ([Anleitung](docker/README.md)) |
 
 ## Voraussetzungen
 
@@ -25,5 +26,6 @@ pnpm lint        # ESLint und Prettier-Prüfung
 pnpm format      # Prettier anwenden
 pnpm typecheck
 pnpm test
+pnpm build       # Web-Build und Backend-Bundle wie im Container
 pnpm --filter @wtt/android start   # Expo-Entwicklungsserver für die App
 ```

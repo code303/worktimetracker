@@ -47,6 +47,7 @@ describe('loadConfig', () => {
     expect(loadConfig({})).toMatchObject({
       databasePath: './data/wtt.sqlite',
       backupDir: null,
+      webDir: null,
       port: 3000,
       host: '127.0.0.1',
       trustProxy: false,
@@ -58,6 +59,7 @@ describe('loadConfig', () => {
     const config = loadConfig({
       DATABASE_PATH: '/data/wtt.sqlite',
       BACKUP_DIR: '/backup',
+      WEB_DIR: '/app/apps/web/dist',
       PORT: '8080',
       HOST: '0.0.0.0',
       TRUST_PROXY: 'true',
@@ -65,6 +67,7 @@ describe('loadConfig', () => {
     });
     expect(config).toMatchObject({
       backupDir: '/backup',
+      webDir: '/app/apps/web/dist',
       port: 8080,
       trustProxy: true,
       cookieSecure: false,

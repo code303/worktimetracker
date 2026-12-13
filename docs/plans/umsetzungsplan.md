@@ -35,7 +35,8 @@ worktimetracker/
 │   ├── backend/              Fastify, Drizzle ORM, better-sqlite3
 │   ├── web/                  Vite + React + TanStack Query
 │   └── android/              Expo, expo-sqlite, expo-notifications, expo-secure-store
-├── docker/                   Dockerfile (multi-stage, arm64, auf dem Pi gebaut), docker-compose.yml
+├── compose.yaml              Dienst für den Pi (docker compose up -d --build in der Wurzel)
+├── docker/                   Dockerfile (multi-stage, arm64, auf dem Pi gebaut), Anleitung, Backup-Abholung
 └── .github/workflows/ci.yml  Lint, Typecheck, Tests
 ```
 
@@ -116,6 +117,7 @@ _Umgesetzt mit PR #8 (12.12.2026); Entwicklung, Emulator und Release-Build in `a
 - **Fertig, wenn:** Offline erfassen, wieder online gehen, Daten erscheinen im Web.
 
 ### Phase 5 – Betrieb auf dem Raspberry Pi
+_Umgesetzt mit PR #9 (14.12.2026), Abnahme auf dem Pi offen; Anleitung in `docker/README.md`, Entscheidungen in ADR-0023._
 - Ein Container: Backend liefert API und Web-Build aus. SQLite-Datei in einem Docker-Volume.
 - Das Image wird direkt auf dem Pi gebaut: Repo klonen, `docker compose up -d --build`; Updates mit `git pull` und demselben Befehl (ADR-0020).
 - Backup: Das Backend schreibt täglich per `VACUUM INTO` in ein zweites Volume auf einem anderen Laufwerk und behält 30 Stände.

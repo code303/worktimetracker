@@ -1,0 +1,33 @@
+# Operation on the Raspberry Pi (ADR-0008, ADR-0020). Install and update from the repository root:
+#   git pull && docker compose up -d --build
+# Settings come from .env next to this file (template: docker/env.example).
+
+name: worktimetracker
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: worktimetracker:latest
+    restart: unless-stopped
+    # Small init process as PID 1: forwards docker stop to Node and reaps child processes.
+    init: true
+    environment:
+      # The reverse proxy in front is the only hop; the login rate limit needs the client's IP.
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+    ports:
+      # Only reachable from the Pi itself, i.e. through the reverse proxy (TLS terminates there).
+      - '${WTT_BIND:-127.0.0.1}:${WTT_PORT:-3000}:3000'
+    volumes:
+      - data:/data
+      # Backups on a different drive than the database (ADR-0020); the PC collects them from here.
+      - ${BACKUP_PATH:?BACKUP_PATH in .env setzen (Ordner auf dem zweiten Laufwerk)}:/backup
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  data:
