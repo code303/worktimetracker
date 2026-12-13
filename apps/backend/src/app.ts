@@ -13,12 +13,15 @@ import { recordRoutes } from './routes/records';
 import { reportRoutes } from './routes/report';
 import { syncRoutes } from './routes/sync';
 import { ensureSettings } from './services/records';
+import { registerWeb } from './web';
 
 export interface AppOptions {
   db: Db;
   now?: () => Date;
   cookieSecure?: boolean;
   trustProxy?: TrustProxy;
+  /** Directory with the web build; omitted in tests and during development (Vite serves it). */
+  webDir?: string | null;
 }
 
 export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
@@ -51,6 +54,7 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
   recordRoutes(app, ctx);
   reportRoutes(app, ctx);
   syncRoutes(app, ctx);
+  if (options.webDir) await registerWeb(app, options.webDir);
 
   return app;
 }

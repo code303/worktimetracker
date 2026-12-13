@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --parallel --filter @wtt/backend --filter @wtt/web dev",
+    "build": "pnpm --filter @wtt/web --filter @wtt/backend build",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "pnpm -r typecheck",

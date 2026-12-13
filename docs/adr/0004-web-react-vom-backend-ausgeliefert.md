@@ -3,6 +3,7 @@
 - **Status:** Akzeptiert
 - **Datum:** 09.12.2026
 - **Entscheider:** Toni
+- **Ergänzt durch:** [ADR-0023](0023-produktions-build-und-backup-abholung.md) (Auslieferung über `@fastify/static`)
 
 ## Kontext
 

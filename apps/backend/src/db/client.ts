@@ -1,5 +1,5 @@
-import { mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { existsSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
 import { drizzle, type BetterSQLite3Database } from 'drizzle-orm/better-sqlite3';
@@ -8,7 +8,22 @@ import * as schema from './schema';
 
 export type Db = BetterSQLite3Database<typeof schema> & { $client: Database.Database };
 
-const migrationsFolder = fileURLToPath(new URL('../../drizzle', import.meta.url));
+/**
+ * Finds the drizzle folder above a module: src/db/client.ts during development and tests,
+ * dist/server.js or dist/cli.js in the bundled build.
+ */
+export function findMigrationsFolder(moduleUrl: string): string {
+  let dir = dirname(fileURLToPath(moduleUrl));
+  for (;;) {
+    const candidate = join(dir, 'drizzle');
+    if (existsSync(join(candidate, 'meta', '_journal.json'))) return candidate;
+    const parent = dirname(dir);
+    if (parent === dir) throw new Error('Migrationsordner „drizzle“ nicht gefunden');
+    dir = parent;
+  }
+}
+
+const migrationsFolder = findMigrationsFolder(import.meta.url);
 
 /** Opens (or creates) the database, enables WAL and applies all migrations. */
 export function openDatabase(path: string): Db {

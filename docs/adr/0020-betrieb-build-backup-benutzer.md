@@ -4,6 +4,7 @@
 - **Datum:** 11.12.2026
 - **Entscheider:** Toni
 - **Ergänzt:** ADR-0006, ADR-0008, ADR-0009
+- **Ergänzt durch:** [ADR-0023](0023-produktions-build-und-backup-abholung.md) (Bundle, Web-Auslieferung, Nur-Lese-SFTP)
 
 ## Kontext
 

@@ -1,0 +1,21 @@
+# Build context for docker/Dockerfile: sources only, no local installs or builds.
+**/node_modules
+**/dist
+**/coverage
+**/.expo
+**/*.tsbuildinfo
+.git
+.github
+.vscode
+docs
+data
+apps/backend/data
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+**/*.db-*
+.env
+.env.*
+# The Android app is not part of the image; only its manifest is needed for the lockfile.
+apps/android/*
+!apps/android/package.json

@@ -7,6 +7,8 @@ Fastify-Server mit SQLite (Drizzle, better-sqlite3). Liefert die REST-API für W
 | Befehl | Zweck |
 |---|---|
 | `pnpm --filter @wtt/backend dev` | Server mit Neustart bei Änderungen (Port 3000) |
+| `pnpm --filter @wtt/backend build` | Bündelt Server und CLI mit esbuild nach `dist/` (`@wtt/shared` eingebettet, npm-Pakete extern) |
+| `pnpm --filter @wtt/backend start` | Gebündelten Server starten (`node dist/server.js`) |
 | `pnpm --filter @wtt/backend cli create-user` | Benutzer anlegen oder Passwort neu setzen (interaktiv, beendet alle Sitzungen) |
 | `pnpm --filter @wtt/backend db:generate` | Neue Migration aus `src/db/schema.ts` erzeugen (`drizzle/`) |
 | `pnpm --filter @wtt/backend test` | Integrationstests mit In-Memory-Datenbank |
@@ -19,11 +21,12 @@ Migrationen werden beim Start automatisch angewendet.
 |---|---|---|
 | `DATABASE_PATH` | `./data/wtt.sqlite` | SQLite-Datei |
 | `BACKUP_DIR` | – | Verzeichnis für tägliche Backups (`wtt-JJJJ-MM-TT.sqlite`, die neuesten 30 bleiben). Ohne Wert keine Backups. |
+| `WEB_DIR` | – | Web-Build (`apps/web/dist`), den der Server unter `/` ausliefert. Ohne Wert nur die API. |
 | `PORT` / `HOST` | `3000` / `127.0.0.1` | Adresse des Servers |
 | `TRUST_PROXY` | `false` | `true`, Anzahl der Proxy-Hops oder Adressen des Reverse Proxys; nötig, damit das Login-Limit die echte IP sieht |
 | `COOKIE_SECURE` | `true` | `false` nur für Tests über HTTP ohne localhost |
 
-Passwörter stehen nie in Umgebungsvariablen (ADR-0020).
+Passwörter stehen nie in Umgebungsvariablen (ADR-0020). Betrieb im Container: [docker/README.md](../../docker/README.md).
 
 ## API
 
