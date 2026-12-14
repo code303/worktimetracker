@@ -5,7 +5,7 @@ Ein Container liefert API und Web-Frontend aus (ADR-0004, ADR-0008). Das Image w
 | Datei | Zweck |
 |---|---|
 | `compose.yaml` (Wurzel des Repos) | Dienst `app`, Volume `data` für die Datenbank, Backup-Ordner auf dem zweiten Laufwerk |
-| `docker/Dockerfile` | Multi-Stage-Build: Web-Build und Backend-Bundle, danach schlankes Laufzeit-Image mit Healthcheck |
+| `docker/Dockerfile` | Multi-Stage-Build: Web-Build und Backend-Bundle, danach schlankes Laufzeit-Image (nur Bundle, Web-Build und `better-sqlite3`) mit Healthcheck |
 | `docker/env.example` | Vorlage für `.env` |
 | `docker/pull-backups.ps1` | Holt die Backups auf den Windows-PC (geplante Aufgabe) |
 
@@ -24,7 +24,7 @@ sudo chown 1000:1000 /mnt/backup/worktimetracker
 cp docker/env.example .env
 nano .env                       # BACKUP_PATH, ggf. WTT_BIND/WTT_PORT
 
-docker compose up -d --build    # der erste Build dauert auf dem Pi einige Minuten
+docker compose up -d --build    # der erste Build lädt alle Pakete des Workspaces und dauert einige Minuten
 docker compose ps               # Status muss nach ca. 20 s „healthy“ sein
 
 # Einzigen Benutzer anlegen (fragt Name und Passwort ab); setzt später auch das Passwort neu
@@ -103,7 +103,7 @@ Get-Content $HOME\.ssh\wtt_backup.pub    # Inhalt für Schritt 2 kopieren
        IdentitiesOnly yes
    ```
 
-   `HostName` und `User` an den Pi anpassen. Einmal `ssh wtt-backup` aufrufen und den Host-Schlüssel bestätigen; die Verbindung endet danach sofort, weil nur SFTP erlaubt ist.
+   `HostName` und `User` an den Pi anpassen. Einmal `sftp wtt-backup` aufrufen, den Host-Schlüssel bestätigen, mit `ls /mnt/backup/worktimetracker` prüfen und mit `exit` beenden. `ssh wtt-backup` öffnet keine Shell: Der Aufruf startet nur den SFTP-Dienst und wartet dann; mit Strg+C abbrechen.
 
 4. Probelauf:
 
