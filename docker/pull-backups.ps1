@@ -22,7 +22,9 @@ param(
   # Local folder for the copies.
   [Parameter(Mandatory = $true)] [string] $Target,
   # Warn if the newest backup on the Pi is older than this many days.
-  [int] $MaxAgeDays = 2
+  [int] $MaxAgeDays = 2,
+  # Optional SSH config file instead of ~/.ssh/config.
+  [string] $SshConfigFile
 )
 
 $ErrorActionPreference = 'Stop'
@@ -45,7 +47,9 @@ function Invoke-Sftp([string[]] $commands) {
     [IO.File]::WriteAllLines($batch, $commands)
     # Windows PowerShell turns stderr lines of native programs into errors; judge by exit code.
     $ErrorActionPreference = 'Continue'
-    $output = & sftp -q -b $batch -o BatchMode=yes $SshHost 2>&1
+    $sshArgs = @('-q', '-b', $batch, '-o', 'BatchMode=yes')
+    if ($SshConfigFile) { $sshArgs += @('-F', $SshConfigFile) }
+    $output = & sftp @sshArgs $SshHost 2>&1
     if ($LASTEXITCODE -ne 0) { throw "sftp fehlgeschlagen ($LASTEXITCODE): $($output -join ' ')" }
     return $output
   } finally {
