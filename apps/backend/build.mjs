@@ -1,6 +1,6 @@
-// Bundles server and CLI for production (node dist/server.js, node dist/cli.js).
-// @wtt/shared ships TypeScript sources and is bundled in; npm packages stay external and are
-// installed in the image, because better-sqlite3 is a native module.
+// Bundles server and CLI for production (node dist/server.js, node dist/cli.js), including
+// @wtt/shared (TypeScript sources) and all npm packages. Only better-sqlite3 stays external: it is a
+// native module and is copied into the image as a whole (ADR-0023).
 
 import { rmSync } from 'node:fs';
 import { build } from 'esbuild';
@@ -14,19 +14,12 @@ await build({
   platform: 'node',
   target: 'node22',
   format: 'esm',
+  external: ['better-sqlite3'],
+  // Bundled CommonJS packages (fastify, pino, …) call require(); ESM output has none by default.
+  banner: {
+    js: "import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);",
+  },
   sourcemap: true,
+  legalComments: 'linked',
   logLevel: 'info',
-  plugins: [
-    {
-      name: 'external-packages',
-      setup(b) {
-        // Bare imports except the workspace package: node:*, fastify, better-sqlite3, …
-        b.onResolve({ filter: /^[^./]/ }, (args) =>
-          args.path === '@wtt/shared' || args.path.startsWith('@wtt/shared/')
-            ? undefined
-            : { path: args.path, external: true },
-        );
-      },
-    },
-  ],
 });

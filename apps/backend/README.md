@@ -7,7 +7,7 @@ Fastify-Server mit SQLite (Drizzle, better-sqlite3). Liefert die REST-API für W
 | Befehl | Zweck |
 |---|---|
 | `pnpm --filter @wtt/backend dev` | Server mit Neustart bei Änderungen (Port 3000) |
-| `pnpm --filter @wtt/backend build` | Bündelt Server und CLI mit esbuild nach `dist/` (`@wtt/shared` eingebettet, npm-Pakete extern) |
+| `pnpm --filter @wtt/backend build` | Bündelt Server und CLI mit esbuild nach `dist/` (alles eingebettet außer `better-sqlite3`) |
 | `pnpm --filter @wtt/backend start` | Gebündelten Server starten (`node dist/server.js`) |
 | `pnpm --filter @wtt/backend cli create-user` | Benutzer anlegen oder Passwort neu setzen (interaktiv, beendet alle Sitzungen) |
 | `pnpm --filter @wtt/backend db:generate` | Neue Migration aus `src/db/schema.ts` erzeugen (`drizzle/`) |

@@ -30,3 +30,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker build --file docker/Dockerfile --tag worktimetracker:ci .
+      # Bundled packages fail only at runtime: start the container and wait for the healthcheck.
+      - name: Smoke test
+        run: |
+          docker run --detach --name wtt --publish 127.0.0.1:3000:3000 worktimetracker:ci
+          for i in $(seq 1 30); do
+            [ "$(docker inspect --format '{{.State.Health.Status}}' wtt)" = healthy ] && break
+            sleep 2
+          done
+          docker logs wtt
+          [ "$(docker inspect --format '{{.State.Health.Status}}' wtt)" = healthy ]
+          curl --fail --silent http://127.0.0.1:3000/ | grep -q WorkTimeTracker
+          docker exec wtt ls /backup | grep -E '^wtt-[0-9-]+\.sqlite$'
+          docker stop wtt
+          [ "$(docker inspect --format '{{.State.ExitCode}}' wtt)" = 0 ]
